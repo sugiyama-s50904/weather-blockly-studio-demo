@@ -8,8 +8,8 @@
       content="Blocklyで気象データを取得・処理し、Webダッシュボードを作る中学校技術科教材"
     />
     <title>Weather Blockly Studio｜天気から情報をつくろう</title>
-    <script type="module" crossorigin src="/weather-blockly-studio-demo/assets/studio-COied-47.js"></script>
-    <link rel="stylesheet" crossorigin href="/weather-blockly-studio-demo/assets/studio-Cskgt-Se.css">
+    <script type="module" crossorigin src="/weather-blockly-studio-demo/assets/studio-DExMhtos.js"></script>
+    <link rel="stylesheet" crossorigin href="/weather-blockly-studio-demo/assets/studio-CbR0LjGX.css">
   </head>
   <body>
     <main class="workspace">
@@ -22,7 +22,8 @@
           </div>
           <div class="spacer"></div>
           <details class="project-menu"><summary>作品メニュー</summary><div class="project-menu-body">      <div class="top-actions">
-        <button id="saveBtn" class="ghost">↓ 保存</button
+        <button id="newProjectBtn" class="ghost">新規作成</button
+        ><button id="saveBtn" class="ghost">↓ 保存</button
         ><button id="loadBtn" class="ghost">↑ 読み込み</button
         >
       </div>
@@ -64,6 +65,7 @@
             <label>枠線の太さ（px）<input id="divBorderWidth" type="number" min="0" max="30" required value="0"></label>
             <label>枠線の種類<select id="divBorderStyle"><option value="solid">実線</option><option value="dashed">破線</option><option value="dotted">点線</option><option value="double">二重線</option></select></label>
             <label>枠線の色<input id="divBorderColor" type="color" value="#333333"></label>
+            <label class="div-display-option"><input id="divInlineBlock" type="checkbox"> 横に並べる（inline-block）</label>
             <small>選択したdivに反映します。高さが空欄なら内容に合わせます。</small>
           </form>
         </details>
@@ -124,7 +126,7 @@
       accept="application/json,.json"
       hidden
     />
-    <dialog id="modal">
+    <dialog id="modal" aria-labelledby="modalTitle">
       <div class="modal-head">
         <h2 id="modalTitle"></h2>
         <button id="modalClose">✕</button>

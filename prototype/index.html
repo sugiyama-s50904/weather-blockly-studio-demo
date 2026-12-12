@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Blocklyで気象データを取得・処理し、Webダッシュボードを作る中学校技術科教材"
+    />
+    <title>Weather Blockly Studio｜天気から情報をつくろう</title>
+    <script type="module" crossorigin src="/weather-blockly-studio-demo/assets/studio-cz8NpTzl.js"></script>
+    <link rel="stylesheet" crossorigin href="/weather-blockly-studio-demo/assets/studio-Cskgt-Se.css">
+  </head>
+  <body>
+    <main class="workspace">
+      <section class="editor-panel">
+        <div class="panel-head">
+          <span class="index">02</span>
+          <div>
+            <strong>ワークスペース</strong
+            ><small>ブロックをつなげて順番を決めよう</small>
+          </div>
+          <div class="spacer"></div>
+          <details class="project-menu"><summary>作品メニュー</summary><div class="project-menu-body">      <div class="top-actions">
+        <button id="saveBtn" class="ghost">↓ 保存</button
+        ><button id="loadBtn" class="ghost">↑ 読み込み</button
+        >
+      </div>
+    <section class="assetbar">
+      <div class="asset-title">
+        <span>▧</span><strong>画像ライブラリ</strong
+        ><small>画像を作品に保存</small>
+      </div>
+      <label class="upload-btn"
+        >＋ 画像を追加<input
+          type="file"
+          id="imageFile"
+          accept="image/png,image/jpeg,image/webp"
+          hidden /></label
+      ><button id="base64Btn" class="small-ghost">Base64を貼り付け</button>
+      <div id="assetList" class="asset-list">
+        <span class="empty-asset">まだ画像がありません</span>
+      </div>
+    </section>
+</div></details><button id="undoBtn" title="元に戻す">↶</button
+          ><button id="redoBtn" title="やり直す">↷</button>
+        </div>
+        <div class="div-tab-row"><div id="divTabs" class="language-tabs" role="tablist" aria-label="編集するdiv">
+          <button id="div1Tab" role="tab" aria-selected="true">div1</button>
+          <button id="div2Tab" role="tab" aria-selected="false" tabindex="-1">div2</button>
+          <button id="div3Tab" role="tab" aria-selected="false" tabindex="-1">div3</button>
+        </div><button id="addDivBtn" type="button">＋ divを追加</button><button id="deleteDivBtn" type="button">－ 選択中のdivを削除</button></div>
+        <div class="language-tabs" role="tablist" aria-label="編集する言語">
+          <button id="htmlTab" role="tab" aria-controls="htmlWorkspace" aria-selected="true">HTML</button>
+          <button id="cssTab" role="tab" aria-controls="cssWorkspace" aria-selected="false" tabindex="-1">CSS</button>
+          <button id="javascriptTab" role="tab" aria-controls="javascriptWorkspace" aria-selected="false" tabindex="-1">JS</button>
+        </div>
+        <details class="div-properties">
+          <summary><span id="selectedDivLabel">div1</span> のステータス</summary>
+          <form id="divProperties">
+            <label>幅（%）<input id="divWidth" type="number" min="1" max="100" required value="100"></label>
+            <label>高さ（px・空欄で自動）<input id="divHeight" type="number" min="1" max="4000" placeholder="自動"></label>
+            <label>背景色<input id="divBackground" type="color" value="#ffffff"></label>
+            <label>枠線の太さ（px）<input id="divBorderWidth" type="number" min="0" max="30" required value="0"></label>
+            <label>枠線の種類<select id="divBorderStyle"><option value="solid">実線</option><option value="dashed">破線</option><option value="dotted">点線</option><option value="double">二重線</option></select></label>
+            <label>枠線の色<input id="divBorderColor" type="color" value="#333333"></label>
+            <small>選択したdivに反映します。高さが空欄なら内容に合わせます。</small>
+          </form>
+        </details>
+        <div id="blocklyDiv">
+          <div id="htmlWorkspace" class="language-workspace" role="tabpanel" aria-labelledby="htmlTab"></div>
+          <div id="cssWorkspace" class="language-workspace" role="tabpanel" aria-labelledby="cssTab" hidden></div>
+          <div id="javascriptWorkspace" class="language-workspace" role="tabpanel" aria-labelledby="javascriptTab" hidden></div>
+        </div>
+      </section>
+      <section class="preview-panel">
+        <div class="panel-head">
+          <span class="index">03</span>
+          <div>
+            <strong>プレビュー</strong
+            ><small>ブロックの実行結果</small>
+          </div>
+          <div class="spacer"></div>
+          <button id="runBtn" class="primary">▶ 実行する</button><button id="expandBtn" title="拡大表示">⛶</button>
+        </div>
+        <div class="language-tabs" role="tablist" aria-label="実行結果の表示">
+          <button id="resultPreviewTab" role="tab" aria-controls="preview" aria-selected="true">プレビュー</button>
+          <button id="resultCodeTab" role="tab" aria-controls="generatedCodePanel" aria-selected="false" tabindex="-1">コード</button>
+          <button id="resultErrorTab" role="tab" aria-controls="errorPanel" aria-selected="false" tabindex="-1">エラー</button>
+        </div>
+        <div class="preview-inner">
+          <iframe
+            id="preview"
+            sandbox="allow-scripts allow-popups"
+            title="生成したWebサイトのプレビュー"
+            role="tabpanel"
+            aria-labelledby="resultPreviewTab"
+          ></iframe>
+          <pre id="generatedCodePanel" role="tabpanel" aria-labelledby="resultCodeTab" tabindex="0" hidden><code id="generatedCode"></code></pre>
+          <div id="errorPanel" role="tabpanel" aria-labelledby="resultErrorTab" tabindex="0" hidden>
+            <p id="noErrors">エラーはありません。</p>
+            <ul id="errorBox" aria-live="polite" hidden></ul>
+          </div>
+          <div class="status-row">
+            <span id="statusDot" class="status-dot"></span
+            ><span id="statusText" role="status">準備完了</span
+            ><span id="sourceLabel" class="source-label">未取得</span>
+          </div>
+          <div class="attribution">
+            気象データ：<a
+              href="https://open-meteo.com/"
+              target="_blank"
+              rel="noopener"
+              >Open-Meteo</a
+            >（CC BY 4.0）
+          </div>
+        </div>
+      </section>
+    </main>
+    <input
+      type="file"
+      id="projectFile"
+      accept="application/json,.json"
+      hidden
+    />
+    <dialog id="modal">
+      <div class="modal-head">
+        <h2 id="modalTitle"></h2>
+        <button id="modalClose">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+Blockly media assets from the official blockly npm package, version 12.3.1.
+https://github.com/google/blockly
+Copyright Google LLC. Licensed under the Apache License, Version 2.0.
+These files are copied unchanged from node_modules/blockly/media.
